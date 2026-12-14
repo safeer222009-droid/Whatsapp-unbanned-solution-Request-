@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Request assistance for a banned WhatsApp account.">
+<title>WhatsApp Unban Assistance</title>
+<style>
+/* =========================================================
+   DESIGN SYSTEM
+   ========================================================= */
+:root{
+  --green:#25D366;
+  --green-600:#1DA851;
+  --green-700:#128C7E;
+  --green-800:#075E54;
+  --green-050:#E9F9F0;
+  --green-100:#D2F2E0;
+
+  --ink:#0B141A;
+  --ink-2:#3B4A54;
+  --muted:#667781;
+  --line:#E4EAEC;
+  --soft:#F7FAFB;
+  --soft-2:#F0F4F6;
+
+  --danger:#C0392B;
+  --danger-bg:#FDEEEC;
+  --warn:#A86B00;
+  --warn-bg:#FFF6E4;
+  --info:#1565C0;
+  --info-bg:#E8F1FE;
+
+  --r:18px;
+  --r-sm:12px;
+  --r-xs:9px;
+
+  --sh:0 1px 2px rgba(11,20,26,.05), 0 12px 32px rgba(11,20,26,.07);
+  --sh-sm:0 1px 2px rgba(11,20,26,.06);
+  --sh-lg:0 24px 60px rgba(11,20,26,.12);
+
+  --mono:'SFMono-Regular',ui-monospace,Menlo,Consolas,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:16px;line-height:1.6;
+  color:var(--ink);
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.22;letter-spacing:-.02em;font-weight:700}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem)}
+h2{font-size:clamp(1.25rem,3.2vw,1.5rem)}
+h3{font-size:1.08rem}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+a{color:var(--green-700);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.92em}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.wrap{max-width:780px;margin:0 auto;padding:30px 18px 72px;transition:max-width .25s ease}
+.wrap.wide{max-width:1180px}
+
+.hdr{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-inner{
+  max-width:1180px;margin:0 auto;padding:0 18px;
+  height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  color:var(--ink);font-weight:800;font-size:1rem;letter-spacing:-.01em;
+  min-width:0;
+}
+.brand:hover{text-decoration:none}
+.brand-mark{
+  width:34px;height:34px;flex:0 0 auto;border-radius:11px;
+  background:linear-gradient(140deg,var(--green) 0%,var(--green-700) 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(18,140,126,.28);
+  position:relative;
+}
+.brand-mark::after{
+  content:"";width:15px;height:15px;border-radius:50%;
+  border:2.5px solid #fff;border-bottom-color:transparent;
+  position:absolute;top:8px;left:8px;
+  transform:rotate(-45deg);
+}
+.brand-mark::before{
+  content:"";position:absolute;bottom:7px;left:8px;
+  width:0;height:0;border-left:5px solid #fff;
+  border-bottom:5px solid transparent;border-right:3px solid transparent;
+}
+.brand-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-note{
+  font-size:.8rem;font-weight:600;color:var(--muted);
+  padding:7px 13px;border-radius:999px;background:var(--soft);
+  border:1px solid var(--line);flex:0 0 auto;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  box-shadow:var(--sh);
+  padding:28px;
+  margin-bottom:20px;
+}
+.card-tight{padding:18px 22px}
+.card-flush{padding:0;overflow:hidden}
+.hero{margin-bottom:26px}
+.hero h1{margin-bottom:12px}
+.lead{color:var(--ink-2);font-size:1.05rem;max-width:62ch}
+.muted{color:var(--muted);font-size:.92rem}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:18px;
+}
+
+/* =========================================================
+   NOTICES
+   ========================================================= */
+.notice{
+  border-radius:var(--r-sm);
+  padding:14px 16px;
+  font-size:.88rem;line-height:1.62;
+  border:1px solid transparent;
+  margin:0 0 18px;
+}
+.notice-warn{background:var(--warn-bg);border-color:#F3DFB6;color:var(--warn)}
+.notice-info{background:var(--info-bg);border-color:#D3E2F8;color:var(--info)}
+.notice-danger{background:var(--danger-bg);border-color:#F4D2CD;color:var(--danger)}
+.notice-green{background:var(--green-050);border-color:var(--green-100);color:var(--green-800)}
+.notice strong{font-weight:700}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+.field{margin-bottom:20px}
+.field label{
+  display:block;font-weight:700;font-size:.86rem;
+  margin-bottom:8px;color:var(--ink);
+  letter-spacing:.005em;
+}
+.field .hint{font-size:.79rem;color:var(--muted);margin:7px 0 0;line-height:1.5}
+.field .err{font-size:.81rem;color:var(--danger);margin:7px 0 0;display:none;font-weight:600}
+.field.invalid .err{display:block}
+.field.invalid input,.field.invalid select{border-color:var(--danger);background:#FFFAFA}
+
+input[type=text],input[type=tel],input[type=number],input[type=email],
+input[type=password],input[type=url],select,textarea{
+  width:100%;
+  padding:14px 15px;
+  border:1.5px solid var(--line);
+  border-radius:var(--r-sm);
+  background:#fff;
+  font-size:1rem;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+  appearance:none;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--green-700);
+  box-shadow:0 0 0 4px rgba(18,140,126,.13);
+}
+select{
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667781' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  background-size:18px;
+  padding-right:44px;
+  cursor:pointer;
+}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+input[type=file]{
+  width:100%;padding:12px;border:1.5px dashed var(--line);
+  border-radius:var(--r-sm);background:var(--soft);font-size:.88rem;cursor:pointer;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:0;border-radius:var(--r-sm);
+  padding:15px 24px;
+  font-weight:700;font-size:.97rem;line-height:1.2;letter-spacing:.005em;
+  cursor:pointer;text-decoration:none;
+  transition:background .18s,box-shadow .18s,transform .08s,color .18s,border-color .18s;
+  white-space:nowrap;
+}
+.btn:hover{text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{
+  background:linear-gradient(150deg,var(--green-700),var(--green-800));
+  color:#fff;
+  box-shadow:0 6px 20px rgba(18,140,126,.28);
+}
+.btn-primary:hover:not(:disabled){
+  background:linear-gradient(150deg,var(--green-800),#054a42);
+  box-shadow:0 10px 28px rgba(18,140,126,.34);
+}
+.btn-wa{
+  background:linear-gradient(150deg,var(--green),var(--green-600));
+  color:#fff;
+  box-shadow:0 8px 26px rgba(37,211,102,.34);
+}
+.btn-wa:hover{box-shadow:0 12px 34px rgba(37,211,102,.42)}
+.btn-secondary{
+  background:#fff;color:var(--ink);
+  border:1.5px solid var(--line);
+  box-shadow:var(--sh-sm);
+}
+.btn-secondary:hover{background:var(--soft);border-color:#D6DEE2}
+.btn-ghost{background:transparent;color:var(--ink-2);padding:10px 14px;font-size:.88rem}
+.btn-ghost:hover{background:var(--soft);color:var(--ink)}
+.btn-danger{background:#fff;color:var(--danger);border:1.5px solid #F1D2CD}
+.btn-danger:hover{background:var(--danger-bg)}
+.btn-block{width:100%}
+.btn-lg{padding:18px 28px;font-size:1.04rem;border-radius:14px}
+.btn-sm{padding:9px 14px;font-size:.83rem;border-radius:9px}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap}
+
+.spinner{
+  width:16px;height:16px;flex:0 0 auto;
+  border:2.5px solid rgba(255,255,255,.35);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .72s linear infinite;display:inline-block;
+}
+.btn-secondary .spinner,.btn-ghost .spinner{
+  border-color:rgba(11,20,26,.18);border-top-color:var(--ink-2);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* =========================================================
+   NUMBER PREVIEW
+   ========================================================= */
+.preview{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--green-050),#F2FCF7);
+  border:1.5px solid var(--green-100);
+  border-radius:var(--r-sm);
+  padding:15px 18px;
+  margin-bottom:22px;
+  animation:slideDown .32s cubic-bezier(.2,.8,.3,1);
+}
+.preview[hidden]{display:none}
+@keyframes slideDown{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.preview-label{
+  font-size:.73rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--green-800);
+}
+.preview-value{
+  font-family:var(--mono);font-size:1.05rem;font-weight:700;
+  color:var(--ink);word-break:break-all;
+}
+
+/* =========================================================
+   DETAILS LIST
+   ========================================================= */
+.details{list-style:none;margin:0;padding:0}
+.details>div{
+  display:flex;justify-content:space-between;gap:18px;
+  padding:14px 0;border-bottom:1px solid var(--line);
+  align-items:flex-start;
+}
+.details>div:last-child{border-bottom:0}
+.details dt{
+  font-size:.83rem;color:var(--muted);font-weight:600;
+  flex:0 0 auto;max-width:46%;
+}
+.details dd{
+  margin:0;text-align:right;font-weight:700;font-size:.95rem;
+  word-break:break-word;min-width:0;
+}
+.details dd.mono{font-family:var(--mono);letter-spacing:.03em}
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+.badge{
+  display:inline-block;padding:6px 13px;border-radius:999px;
+  font-size:.76rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+}
+.badge.pending{background:var(--warn-bg);color:var(--warn)}
+.badge.received{background:var(--green-050);color:var(--green-800)}
+.badge.review{background:var(--info-bg);color:var(--info)}
+.badge.guidance{background:#EAF3FF;color:#0D47A1}
+.badge.completed{background:linear-gradient(135deg,var(--green-050),var(--green-100));color:var(--green-800)}
+.badge.expired{background:var(--danger-bg);color:var(--danger)}
+.badge.cancelled{background:#EDF1F3;color:#5B6B73}
+.badge.failed{background:var(--danger-bg);color:var(--danger)}
+
+/* =========================================================
+   TIMER
+   ========================================================= */
+.timer-box{
+  text-align:center;
+  background:linear-gradient(160deg,#F8FCFA,#F1F8F5);
+  border:1.5px solid var(--green-100);
+  border-radius:var(--r);
+  padding:28px 20px;
+  margin:24px 0;
+}
+.timer-label{
+  font-size:.9rem;color:var(--ink-2);margin-bottom:12px;
+  font-weight:600;
+}
+.timer{
+  font-family:var(--mono);
+  font-size:clamp(2.5rem,10vw,3.4rem);
+  font-weight:800;
+  letter-spacing:.02em;
+  color:var(--green-800);
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+  transition:color .25s;
+}
+.timer.warn{color:var(--warn)}
+.timer.expired{color:var(--danger)}
+.timer-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+/* =========================================================
+   PAYMENT METHOD CARDS
+   ========================================================= */
+.pm{
+  border:1.5px solid var(--line);
+  border-radius:var(--r);
+  padding:22px;
+  margin-bottom:16px;
+  background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+.pm:hover{border-color:#D2DDE2;box-shadow:var(--sh-sm)}
+.pm-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:16px;flex-wrap:wrap;
+}
+.pm-head h3{margin:0;font-size:1.02rem}
+.pm-grid{display:grid;grid-template-columns:1fr;gap:13px}
+@media(min-width:640px){.pm-grid{grid-template-columns:1.45fr .9fr}}
+.pm-row{
+  padding:12px 14px;background:var(--soft);
+  border-radius:var(--r-xs);border:1px solid var(--line);
+}
+.pm-row .k{
+  font-size:.71rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted);font-weight:800;margin-bottom:4px;
+}
+.pm-row .v{
+  font-weight:700;font-size:.95rem;word-break:break-word;
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+}
+.pm-row .v span{min-width:0;word-break:break-all}
+.pm-instructions{
+  margin-top:14px;font-size:.87rem;color:var(--ink-2);
+  background:var(--green-050);border:1px solid var(--green-100);
+  border-radius:var(--r-xs);padding:13px 15px;line-height:1.6;
+}
+.pm-qr{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;border:1.5px dashed var(--line);border-radius:var(--r-sm);
+  padding:16px;background:var(--soft);min-height:160px;text-align:center;
+}
+.pm-qr img{
+  width:100%;max-width:190px;border-radius:10px;background:#fff;
+  border:1px solid var(--line);padding:6px;
+}
+.pm-qr .qr-empty{font-size:.79rem;color:var(--muted);line-height:1.55}
+.copy-btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:8px;
+  padding:5px 11px;font-size:.74rem;font-weight:700;cursor:pointer;
+  color:var(--ink-2);flex:0 0 auto;transition:.16s;
+}
+.copy-btn:hover{background:var(--soft);color:var(--ink);border-color:#D2DDE2}
+.copy-btn.done{background:var(--green-050);color:var(--green-800);border-color:var(--green-100)}
+
+/* =========================================================
+   CHECKBOX
+   ========================================================= */
+.check{
+  display:flex;gap:13px;align-items:flex-start;
+  padding:16px;border:1.5px solid var(--line);border-radius:var(--r-sm);
+  background:var(--soft);margin-bottom:20px;cursor:pointer;
+  transition:border-color .18s,background .18s;
+}
+.check:hover{border-color:#D2DDE2}
+.check.checked{border-color:var(--green-100);background:var(--green-050)}
+.check input{
+  width:20px;height:20px;flex:0 0 auto;margin-top:2px;
+  accent-color:var(--green-700);cursor:pointer;
+}
+.check span{font-size:.88rem;line-height:1.58;color:var(--ink-2)}
+
+/* =========================================================
+   RESULT / GUIDANCE CARD
+   ========================================================= */
+.result-card{
+  border:1.5px solid var(--green-100);
+  background:linear-gradient(160deg,#F6FDFA,#EAF9F1);
+  border-radius:var(--r);
+  padding:30px 26px;
+  margin-bottom:20px;
+  animation:popIn .4s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.97) translateY(8px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.result-head{
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;
+}
+.result-icon{
+  width:48px;height:48px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--green),var(--green-600));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(37,211,102,.35);
+}
+.result-icon::after{
+  content:"";width:20px;height:11px;
+  border-left:3.5px solid #fff;border-bottom:3.5px solid #fff;
+  transform:rotate(-45deg) translate(2px,-2px);
+}
+.result-head h2{margin:0;color:var(--green-800);font-size:1.28rem}
+.guidance-box{
+  background:#fff;border:1.5px solid var(--green-100);
+  border-radius:var(--r-sm);padding:20px;
+  font-size:1rem;line-height:1.72;color:var(--ink-2);
+  margin-bottom:16px;
+}
+.guidance-box p{margin:0}
+
+/* =========================================================
+   ADMIN
+   ========================================================= */
+.tabs{
+  display:flex;gap:6px;margin-bottom:22px;
+  border-bottom:1.5px solid var(--line);overflow-x:auto;
+}
+.tab{
+  border:0;background:transparent;padding:13px 18px;cursor:pointer;
+  font-weight:700;font-size:.9rem;color:var(--muted);
+  border-bottom:2.5px solid transparent;margin-bottom:-1.5px;
+  white-space:nowrap;transition:.16s;
+}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--green-800);border-bottom-color:var(--green-800)}
+
+.table-wrap{
+  overflow-x:auto;border:1.5px solid var(--line);
+  border-radius:var(--r);background:#fff;box-shadow:var(--sh-sm);
+}
+table{width:100%;border-collapse:collapse;min-width:1080px;font-size:.86rem}
+thead th{
+  text-align:left;padding:14px 15px;background:var(--soft);
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:800;border-bottom:1.5px solid var(--line);
+  white-space:nowrap;
+}
+tbody td{padding:14px 15px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FBFDFD}
+td select{
+  padding:8px 32px 8px 10px;font-size:.81rem;border-radius:8px;
+  min-width:158px;border-width:1.5px;
+}
+.empty{
+  padding:60px 24px;text-align:center;color:var(--muted);font-size:.93rem;
+}
+
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;margin-bottom:24px;
+}
+.stat{
+  border:1.5px solid var(--line);border-radius:var(--r);
+  padding:19px 20px;background:#fff;box-shadow:var(--sh-sm);
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.stat .k{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted);font-weight:800;
+}
+.stat .v{
+  font-size:1.7rem;font-weight:800;margin-top:6px;
+  letter-spacing:-.03em;line-height:1.1;
+}
+
+.method-editor{
+  border:1.5px solid var(--line);border-radius:var(--r-sm);
+  padding:20px;margin-bottom:16px;background:var(--soft);
+}
+.method-editor-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:16px;
+}
+.method-editor-head strong{font-size:.92rem}
+.method-editor .field{margin-bottom:14px}
+.method-editor .field label{font-size:.81rem}
+.method-editor input,.method-editor textarea{
+  font-size:.9rem;padding:11px 13px;background:#fff;
+}
+
+/* Admin login */
+.login-card{
+  max-width:440px;margin:48px auto;
+  border:1.5px solid var(--line);border-radius:var(--r);
+  padding:36px 30px;background:#fff;box-shadow:var(--sh-lg);
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,160%);
+  background:var(--ink);color:#fff;
+  padding:14px 22px;border-radius:13px;
+  font-size:.89rem;font-weight:600;
+  box-shadow:0 16px 44px rgba(11,20,26,.3);
+  z-index:300;max-width:calc(100vw - 36px);
+  opacity:0;
+  transition:transform .34s cubic-bezier(.2,.9,.3,1.1),opacity .34s;
+  pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.error{background:var(--danger)}
+.toast.success{background:var(--green-800)}
+
+/* =========================================================
+   MISC
+   ========================================================= */
+.center{text-align:center}
+.mt-0{margin-top:0}
+.mt-1{margin-top:12px}
+.mt-2{margin-top:22px}
+.mb-0{margin-bottom:0}
+.mb-1{margin-bottom:12px}
+.mb-2{margin-bottom:22px}
+.hidden{display:none!important}
+
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.step{
+  display:flex;align-items:center;gap:9px;
+  font-size:.79rem;font-weight:700;color:var(--muted);
+  padding:8px 14px;border-radius:999px;background:var(--soft);
+  border:1.5px solid var(--line);
+}
+.step.active{
+  background:var(--green-050);border-color:var(--green-100);
+  color:var(--green-800);
+}
+.step-num{
+  width:19px;height:19px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.68rem;background:#fff;border:1.5px solid currentColor;
+}
+
+.ftr{
+  border-top:1.5px solid var(--line);
+  background:var(--soft);
+  padding:30px 0;
+  font-size:.82rem;color:var(--muted);line-height:1.7;
+}
+.ftr .wrap{padding-top:0;padding-bottom:0;max-width:780px}
+.ftr p{margin:0 0 10px}
+.ftr p:last-child{margin-bottom:0}
+
+@media (max-width:600px){
+  .card{padding:22px 18px;border-radius:16px}
+  .wrap{padding:22px 15px 56px}
+  .hdr-inner{padding:0 15px;height:60px}
+  .brand{font-size:.93rem}
+  .hdr-note{display:none}
+  .details>div{flex-direction:column;gap:4px}
+  .details dt{max-width:none}
+  .details dd{text-align:left}
+  .btn{padding:14px 20px}
+  .btn-lg{padding:16px 22px;font-size:1rem}
+  .result-card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text" id="brand-text">WhatsApp Unban Assistance</span>
+    </a>
+    <span class="hdr-note" id="hdr-note">Independent Service</span>
+  </div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite"></main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p id="ftr-desc"><strong>WhatsApp Unban Assistance</strong> is an independent request and assistance service. It is not affiliated with, endorsed by, or connected to WhatsApp LLC or Meta Platforms, Inc.</p>
+    <p><strong>Privacy:</strong> We store only your country, WhatsApp phone number, payment amount and request status. We never ask for verification codes, passwords, session tokens, private messages or contact lists. Your phone number is used solely to identify and process your assistance request.</p>
+    <p>We cannot guarantee that any account will be restored. All final decisions are made solely by WhatsApp. This service does not bypass or interfere with WhatsApp systems.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================================
+   1. CONFIGURATION — edit here or from the Admin Panel (Settings tab)
+   ========================================================================= */
+var DEFAULT_CONFIG = {
+  siteTitle: "WhatsApp Unban Assistance",
+  siteDescription: "Submit an assistance request for a banned WhatsApp account. We prepare, track and forward your case for review. Final decisions are made solely by WhatsApp.",
+  whatsappNumber: "15550000000",       /* Admin WhatsApp contact — digits only */
+  defaultAmount: "25",
+  currency: "USD",
+  countdownMinutes: 60,                /* 60 minutes = 01:00:00 */
+  adminPassword: "admin123",           /* Change this! Demo only. */
+  guidanceText: "Please use the same phone number to log in to WhatsApp on an Android phone and keep using the account there for seven days. After seven days, you may try logging in to WhatsApp on your iPhone.",
+  guidanceNote: "Important: This is general guidance and is not an official WhatsApp requirement. We cannot guarantee that an account will be unbanned.",
+  paymentMethods: [
+    {
+      id: "pm1",
+      label: "Bank Transfer",
+      accountName: "Your Business Name",
+      accountNumber: "0000 0000 0000 0000",
+      extra: "Bank name / Branch / SWIFT code",
+      instructions: "Transfer the exact amount shown above. Use your Request ID as the payment reference so we can match your payment.",
+      qr: ""
+    },
+    {
+      id: "pm2",
+      label: "Mobile Wallet",
+      accountName: "Your Business Name",
+      accountNumber: "+1 555 000 0000",
+      extra: "Wallet provider",
+      instructions: "Send the exact amount to the wallet number above. Keep your confirmation receipt and contact us on WhatsApp.",
+      qr: ""
+    }
+  ]
+};
+
+/* =========================================================================
+   2. FIREBASE (optional)
+   -------------------------------------------------------------------------
+   To enable persistent cloud storage + secure admin auth:
+   1. Create a Firebase project, enable Firestore and Email/Password Auth.
+   2. Paste your web config below (this is a PUBLIC identifier — never place
+      service account keys or Admin SDK secrets here).
+   3. Add Firestore security rules that only allow:
+        - create on /requests (public)
+        - read/update on /requests (authenticated admin only)
+        - read/write on /settings (authenticated admin only)
+   When FIREBASE_CONFIG.apiKey is empty, the app runs on localStorage.
+   ========================================================================= */
+var FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+var FIREBASE_ENABLED = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
+/* =========================================================================
+   3. COUNTRIES
+   ========================================================================= */
+var RAW_COUNTRIES =
+"AF|Afghanistan|93,AL|Albania|355,DZ|Algeria|213,AD|Andorra|376,AO|Angola|244,"+
+"AG|Antigua and Barbuda|1268,AR|Argentina|54,AM|Armenia|374,AW|Aruba|297,AU|Australia|61,"+
+"AT|Austria|43,AZ|Azerbaijan|994,BS|Bahamas|1242,BH|Bahrain|973,BD|Bangladesh|880,"+
+"BB|Barbados|1246,BY|Belarus|375,BE|Belgium|32,BZ|Belize|501,BJ|Benin|229,"+
+"BM|Bermuda|1441,BT|Bhutan|975,BO|Bolivia|591,BA|Bosnia and Herzegovina|387,BW|Botswana|267,"+
+"BR|Brazil|55,BN|Brunei|673,BG|Bulgaria|359,BF|Burkina Faso|226,BI|Burundi|257,"+
+"KH|Cambodia|855,CM|Cameroon|237,CA|Canada|1,CV|Cape Verde|238,KY|Cayman Islands|1345,"+
+"CF|Central African Republic|236,TD|Chad|235,CL|Chile|56,CN|China|86,CO|Colombia|57,"+
+"KM|Comoros|269,CG|Congo|242,CD|Congo (DRC)|243,CR|Costa Rica|506,CI|Cote d'Ivoire|225,"+
+"HR|Croatia|385,CU|Cuba|53,CY|Cyprus|357,CZ|Czechia|420,DK|Denmark|45,"+
+"DJ|Djibouti|253,DM|Dominica|1767,DO|Dominican Republic|1809,EC|Ecuador|593,EG|Egypt|20,"+
+"SV|El Salvador|503,GQ|Equatorial Guinea|240,ER|Eritrea|291,EE|Estonia|372,ET|Ethiopia|251,"+
+"FJ|Fiji|679,FI|Finland|358,FR|France|33,GA|Gabon|241,GM|Gambia|220,"+
+"GE|Georgia|995,DE|Germany|49,GH|Ghana|233,GI|Gibraltar|350,GR|Greece|30,"+
+"GL|Greenland|299,GD|Grenada|1473,GT|Guatemala|502,GN|Guinea|224,GW|Guinea-Bissau|245,"+
+"GY|Guyana|592,HT|Haiti|509,HN|Honduras|504,HK|Hong Kong|852,HU|Hungary|36,"+
+"IS|Iceland|354,IN|India|91,ID|Indonesia|62,IR|Iran|98,IQ|Iraq|964,"+
+"IE|Ireland|353,IL|Israel|972,IT|Italy|39,JM|Jamaica|1876,JP|Japan|81,"+
+"JO|Jordan|962,KZ|Kazakhstan|7,KE|Kenya|254,KI|Kiribati|686,KW|Kuwait|965,"+
+"KG|Kyrgyzstan|996,LA|Laos|856,LV|Latvia|371,LB|Lebanon|961,LS|Lesotho|266,"+
+"LR|Liberia|231,LY|Libya|218,LI|Liechtenstein|423,LT|Lithuania|370,LU|Luxembourg|352,"+
+"MO|Macau|853,MK|North Macedonia|389,MG|Madagascar|261,MW|Malawi|265,MY|Malaysia|60,"+
+"MV|Maldives|960,ML|Mali|223,MT|Malta|356,MH|Marshall Islands|692,MR|Mauritania|222,"+
+"MU|Mauritius|230,MX|Mexico|52,FM|Micronesia|691,MD|Moldova|373,MC|Monaco|377,"+
+"MN|Mongolia|976,ME|Montenegro|382,MA|Morocco|212,MZ|Mozambique|258,MM|Myanmar|95,"+
+"NA|Namibia|264,NR|Nauru|674,NP|Nepal|977,NL|Netherlands|31,NZ|New Zealand|64,"+
+"NI|Nicaragua|505,NE|Niger|227,NG|Nigeria|234,KP|North Korea|850,NO|Norway|47,"+
+"OM|Oman|968,PK|Pakistan|92,PW|Palau|680,PS|Palestine|970,PA|Panama|507,"+
+"PG|Papua New Guinea|675,PY|Paraguay|595,PE|Peru|51,PH|Philippines|63,PL|Poland|48,"+
+"PT|Portugal|351,PR|Puerto Rico|1787,QA|Qatar|974,RO|Romania|40,RU|Russia|7,"+
+"RW|Rwanda|250,KN|Saint Kitts and Nevis|1869,LC|Saint Lucia|1758,VC|Saint Vincent and the Grenadines|1784,"+
+"WS|Samoa|685,SM|San Marino|378,ST|Sao Tome and Principe|239,SA|Saudi Arabia|966,SN|Senegal|221,"+
+"RS|Serbia|381,SC|Seychelles|248,SL|Sierra Leone|232,SG|Singapore|65,SK|Slovakia|421,"+
+"SI|Slovenia|386,SB|Solomon Islands|677,SO|Somalia|252,ZA|South Africa|27,KR|South Korea|82,"+
+"SS|South Sudan|211,ES|Spain|34,LK|Sri Lanka|94,SD|Sudan|249,SR|Suriname|597,"+
+"SZ|Eswatini|268,SE|Sweden|46,CH|Switzerland|41,SY|Syria|963,TW|Taiwan|886,"+
+"TJ|Tajikistan|992,TZ|Tanzania|255,TH|Thailand|66,TL|Timor-Leste|670,TG|Togo|228,"+
+"TO|Tonga|676,TT|Trinidad and Tobago|1868,TN|Tunisia|216,TR|Turkey|90,TM|Turkmenistan|993,"+
+"UG|Uganda|256,UA|Ukraine|380,AE|United Arab Emirates|971,GB|United Kingdom|44,US|United States|1,"+
+"UY|Uruguay|598,UZ|Uzbekistan|998,VU|Vanuatu|678,VA|Vatican City|379,VE|Venezuela|58,"+
+"VN|Vietnam|84,YE|Yemen|967,ZM|Zambia|260,ZW|Zimbabwe|263";
+
+var COUNTRIES = RAW_COUNTRIES.split(",").map(function(row){
+  var p = row.split("|");
+  return { code:p[0], name:p[1], dial:p[2] };
+}).sort(function(a,b){ return a.name.localeCompare(b.name); });
+
+/* =========================================================================
+   4. UTILITIES
+   ========================================================================= */
+var app = document.getElementById("app");
+var toastEl = document.getElementById("toast");
+
+function esc(v){
+  return String(v==null?"":v)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+
+function toast(msg,type){
+  toastEl.textContent = msg;
+  toastEl.className = "toast show" + (type?" "+type:"");
+  clearTimeout(toastEl._t);
+  toastEl._t = setTimeout(function(){ toastEl.className = "toast"; },3400);
+}
+
+function fmtDateTime(ts){
+  if(!ts) return "—";
+  try{
+    return new Date(ts).toLocaleString(undefined,{
+      year:"numeric",month:"short",day:"2-digit",
+      hour:"2-digit",minute:"2-digit"
+    });
+  }catch(e){ return "—"; }
+}
+
+function setLoading(btn,on,label){
+  if(!btn) return;
+  if(on){
+    if(!btn._o) btn._o = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>' + esc(label||"Please wait...");
+  }else{
+    btn.disabled = false;
+    if(btn._o){ btn.innerHTML = btn._o; btn._o = null; }
+  }
+}
+
+function newRequestId(){
+  var digits = "";
+  for(var i=0;i<6;i++) digits += Math.floor(Math.random()*10);
+  return "WA-" + digits;
+}
+
+function statusClass(s){
+  switch(s){
+    case "Payment Received": return "received";
+    case "Under Review":     return "review";
+    case "Guidance Sent":    return "guidance";
+    case "Completed":        return "completed";
+    case "Expired":          return "expired";
+    case "Cancelled":        return "cancelled";
+    default:                 return "pending";
+  }
+}
+function payClass(s){
+  if(s === "Received") return "received";
+  if(s === "Failed")   return "failed";
+  return "pending";
+}
+
+var REQ_STATUSES = [
+  "Payment Pending","Payment Received","Under Review",
+  "Guidance Sent","Completed","Expired","Cancelled"
+];
+var PAY_STATUSES = ["Pending","Received","Failed"];
+
+/* =========================================================================
+   5. STORAGE LAYER — localStorage with optional Firebase
+   ========================================================================= */
+var K_CFG = "wua.config.v1";
+var K_REQ = "wua.requests.v1";
+var K_ADMIN = "wua.admin.session";
+
+var Store = {
+  getConfig: function(){
+    try{ var r = localStorage.getItem(K_CFG); return r ? JSON.parse(r) : null; }catch(e){ return null; }
+  },
+  saveConfig: function(c){ localStorage.setItem(K_CFG, JSON.stringify(c)); },
+
+  listRequests: function(){
+    try{ var r = localStorage.getItem(K_REQ); return r ? JSON.parse(r) : []; }catch(e){ return []; }
+  },
+  saveRequests: function(list){ localStorage.setItem(K_REQ, JSON.stringify(list)); },
+
+  getRequest: function(id){
+    var list = Store.listRequests();
+    for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
+    return null;
+  },
+  createRequest: function(req){
+    var list = Store.listRequests();
+    list.unshift(req);
+    Store.saveRequests(list);
+    return req;
+  },
+  updateRequest: function(id,patch){
+    var list = Store.listRequests();
+    for(var i=0;i<list.length;i++){
+      if(list[i].id === id){
+        list[i] = Object.assign({}, list[i], patch);
+        Store.saveRequests(list);
+        return list[i];
+      }
+    }
+    return null;
+  }
+};
+
+/* =========================================================================
+   6. ADMIN AUTHENTICATION
+   -------------------------------------------------------------------------
+   Demo mode  : local session guarded by config password (NOT secure).
+   Firebase   : replace AdminAuth.login with signInWithEmailAndPassword,
+                and use onAuthStateChanged for session checks.
+   ========================================================================= */
+var AdminAuth = {
+  isAuthed: function(){
+    try{
+      var raw = sessionStorage.getItem(K_ADMIN);
+      if(!raw) return false;
+      var s = JSON.parse(raw);
+      return Date.now() < s.exp;
+    }catch(e){ return false; }
+  },
+  login: function(password){
+    if(password !== state.config.adminPassword) throw new Error("Incorrect password.");
+    sessionStorage.setItem(K_ADMIN, JSON.stringify({ exp: Date.now() + 2*60*60*1000 }));
+  },
+  logout: function(){ sessionStorage.removeItem(K_ADMIN); }
+};
+
+/* =========================================================================
+   7. STATE + ROUTER
+   ========================================================================= */
+var state = { config:null, timer:null, token:0, adminTab:"requests" };
+
+function loadConfig(){
+  var saved = Store.getConfig();
+  state.config = Object.assign({}, DEFAULT_CONFIG, saved || {});
+  if(!Array.isArray(state.config.paymentMethods) || !state.config.paymentMethods.length){
+    state.config.paymentMethods = DEFAULT_CONFIG.paymentMethods.map(function(m){ return Object.assign({},m); });
+  }
+  state.config.paymentMethods = state.config.paymentMethods.map(function(m,i){
+    if(!m.id) m.id = "pm" + (i+1);
+    return m;
+  });
+}
+
+function applyConfig(){
+  document.title = state.config.siteTitle;
+  var b = document.getElementById("brand-text");
+  if(b) b.textContent = state.config.siteTitle;
+  var f = document.getElementById("ftr-desc");
+  if(f) f.innerHTML = "<strong>" + esc(state.config.siteTitle) + "</strong> is an independent request and assistance service. It is not affiliated with, endorsed by, or connected to WhatsApp LLC or Meta Platforms, Inc.";
+}
+
+function clearTimer(){
+  if(state.timer){ clearInterval(state.timer); state.timer = null; }
+}
+
+function parseRoute(){
+  var hash = location.hash.replace(/^#/,"") || "/";
+  var p = hash.split("/").filter(Boolean);
+  if(p[0]==="payment" && p[1]) return { name:"payment", id:decodeURIComponent(p[1]) };
+  if(p[0]==="request" && p[1]) return { name:"request", id:decodeURIComponent(p[1]) };
+  if(p[0]==="admin") return { name:"admin" };
+  return { name:"home" };
+}
+
+function normalizeCleanUrl(){
+  var m = location.pathname.match(/^\/(request|payment)\/([^\/]+)\/?$/);
+  if(m && !location.hash) location.hash = "#/" + m[1] + "/" + m[2];
+}
+
+function render(){
+  var token = ++state.token;
+  clearTimer();
+  var r = parseRoute();
+  app.classList.toggle("wide", r.name==="admin");
+  window.scrollTo(0,0);
+
+  if(r.name==="home"){ viewHome(); return; }
+
+  if(r.name==="payment"){
+    var req = Store.getRequest(r.id);
+    if(!req){ viewNotFound(); return; }
+    viewPayment(req);
+    return;
+  }
+  if(r.name==="request"){
+    var req2 = Store.getRequest(r.id);
+    if(!req2){ viewNotFound(); return; }
+    viewRequest(req2);
+    return;
+  }
+  if(r.name==="admin"){
+    if(!AdminAuth.isAuthed()){ viewAdminLogin(); return; }
+    viewAdmin(token);
+    return;
+  }
+}
+
+window.addEventListener("hashchange", render);
+
+/* =========================================================================
+   8. SHARED VIEW HELPERS
+   ========================================================================= */
+function stepsBar(active){
+  var steps = ["Details","Payment","Request"];
+  return '<div class="steps">' + steps.map(function(s,i){
+    return '<span class="step'+(i===active?" active":"")+'"><span class="step-num">'+(i+1)+"</span>"+esc(s)+"</span>";
+  }).join("") + "</div>";
+}
+
+function viewNotFound(){
+  app.innerHTML =
+    '<div class="card center" style="padding:56px 24px">' +
+      "<h1>Request not found</h1>" +
+      '<p class="muted">We could not find a request with that ID. The link may be incorrect, or the request may have been removed.</p>' +
+      '<a class="btn btn-primary mt-2" href="#/">Start a new request</a>' +
+    "</div>";
+}
+
+function fallbackCopy(text,cb){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly","");
+  ta.style.position="fixed"; ta.style.top="-1000px";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); cb(); }
+  catch(e){ toast("Copy failed. Please copy manually.","error"); }
+  document.body.removeChild(ta);
+}
+function bindCopy(btn){
+  btn.addEventListener("click",function(){
+    var text = btn.getAttribute("data-copy");
+    var done = function(){
+      btn.textContent = "Copied"; btn.classList.add("done");
+      setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove("done"); },1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text,done); });
+    }else{ fallbackCopy(text,done); }
+  });
+}
+
+function buildWhatsAppLink(cfg,req){
+  var num = String(cfg.whatsappNumber||"").replace(/\D/g,"");
+  var msg = "Hello, I have created a WhatsApp Assistance Request. My Request ID is " + req.id + ".";
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+}
+
+/* =========================================================================
+   9. HOME VIEW
+   ========================================================================= */
+function viewHome(){
+  var cfg = state.config;
+  var options = COUNTRIES.map(function(c){
+    return '<option value="'+esc(c.code)+'">'+esc(c.name)+" (+"+esc(c.dial)+")</option>";
+  }).join("");
+
+  app.innerHTML =
+    '<section class="hero">' +
+      "<h1>"+esc(cfg.siteTitle)+"</h1>" +
+      '<p class="lead">'+esc(cfg.siteDescription)+"</p>" +
+    "</section>" +
+
+    stepsBar(0) +
+
+    '<section class="card">' +
+      '<h2 class="mb-1">Start your request</h2>' +
+      '<p class="muted mb-2">Enter your details below. Next you will see payment instructions and a unique Request ID.</p>' +
+
+      '<div class="notice notice-warn">' +
+        "<strong>Please read carefully:</strong> This is an independent request and assistance service. Submitting a request or making a payment does not guarantee that WhatsApp will unban or restore your account. All decisions are made solely by WhatsApp, and this service does not bypass or interfere with WhatsApp systems." +
+      "</div>" +
+
+      '<form id="req-form" novalidate autocomplete="off">' +
+
+        '<div class="field" id="f-country">' +
+          '<label for="country">Country</label>' +
+          '<select id="country" name="country">' +
+            '<option value="">Select your country</option>' + options +
+          "</select>" +
+          '<p class="err" id="e-country"></p>' +
+        "</div>" +
+
+        '<div class="field" id="f-phone">' +
+          '<label for="phone">WhatsApp number (international format)</label>' +
+          '<input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+1 555 123 4567">' +
+          '<p class="hint">Include the country code and start with “+”. Example: +44 7700 900123</p>' +
+          '<p class="err" id="e-phone"></p>' +
+        "</div>" +
+
+        '<div class="field" id="f-amount">' +
+          '<label for="amount">Payment amount ('+esc(cfg.currency)+")</label>" +
+          '<input id="amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" value="'+esc(cfg.defaultAmount)+'">' +
+          '<p class="err" id="e-amount"></p>' +
+        "</div>" +
+
+        '<div class="preview" id="preview" hidden>' +
+          '<span class="preview-label">Number to be submitted</span>' +
+          '<span class="preview-value" id="preview-value"></span>' +
+        "</div>" +
+
+        '<button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">Continue</button>' +
+      "</form>" +
+    "</section>";
+
+  var form = $("#req-form");
+  var cs = $("#country"), ph = $("#phone"), am = $("#amount");
+  var pv = $("#preview"), pvv = $("#preview-value");
+  var lastDial = "";
+
+  function setErr(fid,eid,msg){
+    var f = document.getElementById(fid), e = document.getElementById(eid);
+    if(!f||!e) return;
+    if(msg){ f.classList.add("invalid"); e.textContent = msg; }
+    else{ f.classList.remove("invalid"); e.textContent = ""; }
+  }
+
+  function updatePreview(){
+    var v = ph.value.trim();
+    var d = v.replace(/\D/g,"");
+    if(v && v.charAt(0)==="+" && d.length>=7){
+      var c = COUNTRIES.filter(function(x){ return x.code===cs.value; })[0];
+      pvv.textContent = v + (c ? "  ·  " + c.name : "");
+      pv.hidden = false;
+    }else{
+      pv.hidden = true;
+    }
+  }
+
+  cs.addEventListener("change",function(){
+    var c = COUNTRIES.filter(function(x){ return x.code===cs.value; })[0];
+    if(!c) return;
+    var cur = ph.value.trim();
+    if(!cur || cur === "+" + lastDial){ ph.value = "+" + c.dial + " "; }
+    lastDial = c.dial;
+    setErr("f-country","e-country","");
+    updatePreview();
+  });
+
+  ph.addEventListener("input",function(){ setErr("f-phone","e-phone",""); updatePreview(); });
+  am.addEventListener("input",function(){ setErr("f-amount","e-amount",""); });
+
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var cc = cs.value, phone = ph.value.trim(), amtRaw = am.value.trim();
+    var digits = phone.replace(/\D/g,"");
+    var ok = true;
+
+    setErr("f-country","e-country","");
+    setErr("f-phone","e-phone","");
+    setErr("f-amount","e-amount","");
+
+    if(!cc){ setErr("f-country","e-country","Please select your country."); ok = false; }
+
+    if(!phone){
+      setErr("f-phone","e-phone","Please enter your WhatsApp number."); ok = false;
+    }else if(phone.charAt(0) !== "+"){
+      setErr("f-phone","e-phone",'Enter the number in international format, starting with "+" and the country code.'); ok = false;
+    }else if(digits.length < 7 || digits.length > 15){
+      setErr("f-phone","e-phone","Enter a valid number (7–15 digits including the country code)."); ok = false;
+    }
+
+    var amt = Number(amtRaw);
+    if(!amtRaw){
+      setErr("f-amount","e-amount","Please enter the payment amount."); ok = false;
+    }else if(!isFinite(amt) || amt <= 0){
+      setErr("f-amount","e-amount","Enter a valid amount greater than 0."); ok = false;
+    }
+
+    if(!ok){
+      var first = $(".field.invalid");
+      if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+
+    var btn = $("#submit-btn");
+    setLoading(btn,true,"Creating request...");
+
+    setTimeout(function(){
+      var id = newRequestId(), tries = 0;
+      while(Store.getRequest(id) && tries < 6){ id = newRequestId(); tries++; }
+
+      var now = Date.now();
+      var mins = Number(state.config.countdownMinutes) || 60;
+      var c = COUNTRIES.filter(function(x){ return x.code===cc; })[0];
+
+      var request = {
+        id: id,
+        country: c ? c.name : cc,
+        countryCode: cc,
+        phone: phone,
+        amount: Number(amt).toFixed(2),
+        currency: state.config.currency,
+        createdAt: now,
+        expiresAt: now + mins*60*1000,
+        paymentStatus: "Pending",
+        requestStatus: "Payment Pending",
+        paymentMethod: ""
+      };
+
+      Store.createRequest(request);
+      location.hash = "#/payment/" + encodeURIComponent(id);
+    }, 480);
+  });
+}
+
+/* =========================================================================
+   10. PAYMENT VIEW
+   ========================================================================= */
+function renderPaymentMethods(cfg){
+  return cfg.paymentMethods.map(function(m){
+    var qr = m.qr
+      ? '<img src="'+esc(m.qr)+'" alt="Payment QR code">'
+      : '<div class="qr-empty">No QR code configured.<br>Use the account details shown.</div>';
+    return (
+      '<div class="pm">' +
+        '<div class="pm-head"><h3>'+esc(m.label||"Payment method")+"</h3></div>" +
+        '<div class="pm-grid">' +
+          "<div>" +
+            '<div class="pm-row">' +
+              '<div class="k">Account name</div>' +
+              '<div class="v"><span>'+esc(m.accountName||"—")+"</span></div>" +
+            "</div>" +
+            '<div class="pm-row" style="margin-top:10px">' +
+              '<div class="k">Account / payment number</div>' +
+              '<div class="v">' +
+                "<span>"+esc(m.accountNumber||"—")+"</span>" +
+                (m.accountNumber ? '<button type="button" class="copy-btn" data-copy="'+esc(m.accountNumber)+'">Copy</button>' : "") +
+              "</div>" +
+            "</div>" +
+            (m.extra
+              ? '<div class="pm-row" style="margin-top:10px"><div class="k">Additional details</div><div class="v"><span>'+esc(m.extra)+"</span></div></div>"
+              : "") +
+          "</div>" +
+          '<div class="pm-qr">'+qr+"</div>" +
+        "</div>" +
+        (m.instructions ? '<div class="pm-instructions">'+esc(m.instructions)+"</div>" : "") +
+      "</div>"
+    );
+  }).join("");
+}
+
+function viewPayment(req){
+  var cfg = state.config;
+
+  app.innerHTML =
+    stepsBar(1) +
+
+    '<section class="card">' +
+      '<div class="section-head">' +
+        '<h1 class="mb-0" style="font-size:1.4rem">Payment instructions</h1>' +
+        '<span class="badge pending">Payment Status: Pending</span>' +
+      "</div>" +
+
+      '<div class="notice notice-warn">' +
+        "<strong>Important:</strong> Making a payment does not automatically confirm it, and it does not guarantee that your WhatsApp account will be unbanned. Your payment must be confirmed manually by our team." +
+      "</div>" +
+
+      '<ul class="details mb-2">' +
+        "<div><dt>Request ID</dt><dd class='mono'>"+esc(req.id)+"</dd></div>" +
+        "<div><dt>Country</dt><dd>"+esc(req.country)+"</dd></div>" +
+        "<div><dt>WhatsApp number</dt><dd class='mono'>"+esc(req.phone)+"</dd></div>" +
+        "<div><dt>Payment amount</dt><dd>"+esc(req.amount)+" "+esc(req.currency)+"</dd></div>" +
+        "<div><dt>Date and time</dt><dd>"+esc(fmtDateTime(req.createdAt))+"</dd></div>" +
+      "</ul>" +
+
+      '<div class="notice notice-green">' +
+        "Use your Request ID <strong>"+esc(req.id)+"</strong> as the payment reference whenever possible." +
+      "</div>" +
+    "</section>" +
+
+    '<section class="card">' +
+      '<h2 class="mb-1">Pay '+esc(req.amount)+" "+esc(req.currency)+"</h2>" +
+      '<p class="muted mb-2">Choose one of the payment methods below and send exactly the amount shown.</p>' +
+      renderPaymentMethods(cfg) +
+    "</section>" +
+
+    '<section class="card">' +
+      '<label class="check" id="check-wrap" for="confirm-pay">' +
+        '<input type="checkbox" id="confirm-pay">' +
+        "<span>I confirm that I have completed the payment using one of the methods above. I understand that the payment must be manually verified, and that this does not guarantee that my account will be restored.</span>" +
+      "</label>" +
+      '<button type="button" class="btn btn-primary btn-block btn-lg" id="to-request" disabled>Submit request &amp; view status</button>' +
+      '<p class="muted center mt-1 mb-0" style="font-size:.82rem">You will receive a unique request page with a live countdown timer.</p>' +
+    "</section>";
+
+  $$(".copy-btn",app).forEach(bindCopy);
+
+  var cb = $("#confirm-pay"), wrap = $("#check-wrap"), nx = $("#to-request");
+  cb.addEventListener("change",function(){
+    nx.disabled = !cb.checked;
+    wrap.classList.toggle("checked", cb.checked);
+  });
+  nx.addEventListener("click",function(){
+    setLoading(nx,true,"Generating request page...");
+    setTimeout(function(){
+      location.hash = "#/request/" + encodeURIComponent(req.id);
+    }, 420);
+  });
+}
+
+/* =========================================================================
+   11. REQUEST VIEW
+   ========================================================================= */
+function viewRequest(req){
+  var cfg = state.config;
+  var wa = buildWhatsAppLink(cfg,req);
+  var expired = Date.now() >= req.expiresAt;
+  var isCompleted = req.requestStatus === "Completed";
+
+  var guidanceHtml = "";
+  if(isCompleted){
+    guidanceHtml =
+      '<section class="result-card">' +
+        '<div class="result-head">' +
+          '<span class="result-icon" aria-hidden="true"></span>' +
+          "<h2>Your WhatsApp Assistance Request Has Been Completed</h2>" +
+        "</div>" +
+        '<div class="guidance-box">' +
+          "<p>" + esc(cfg.guidanceText) + "</p>" +
+        "</div>" +
+        '<div class="notice notice-warn mb-0">' +
+          "<strong>" + esc(cfg.guidanceNote) + "</strong>" +
+        "</div>" +
+      "</section>";
+  }else if(req.requestStatus === "Guidance Sent"){
+    guidanceHtml =
+      '<section class="result-card">' +
+        '<div class="result-head">' +
+          '<span class="result-icon" aria-hidden="true"></span>' +
+          "<h2>Guidance has been sent for your request</h2>" +
+        "</div>" +
+        '<div class="guidance-box">' +
+          "<p>" + esc(cfg.guidanceText) + "</p>" +
+        "</div>" +
+        '<div class="notice notice-warn mb-0">' +
+          "<strong>" + esc(cfg.guidanceNote) + "</strong>" +
+        "</div>" +
+      "</section>";
+  }
+
+  app.innerHTML =
+    stepsBar(2) +
+
+    '<section class="card">' +
+      '<div class="section-head">' +
+        '<div>' +
+          '<p class="muted mb-0" style="font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800">'+esc(cfg.siteTitle)+"</p>" +
+          '<h1 class="mb-0" style="font-size:1.35rem">Request Status</h1>' +
+        "</div>" +
+        '<span class="badge '+statusClass(req.requestStatus)+'" id="req-badge">'+esc(req.requestStatus)+"</span>" +
+      "</div>" +
+
+      '<ul class="details mt-2">' +
+        "<div><dt>Request ID</dt><dd class='mono'>"+esc(req.id)+"</dd></div>" +
+        "<div><dt>Country</dt><dd>"+esc(req.country)+"</dd></div>" +
+        "<div><dt>WhatsApp number</dt><dd class='mono'>"+esc(req.phone)+"</dd></div>" +
+        "<div><dt>Payment amount</dt><dd>"+esc(req.amount)+" "+esc(req.currency)+"</dd></div>" +
+        "<div><dt>Payment status</dt><dd><span class='badge "+payClass(req.paymentStatus)+"' id='pay-badge'>"+esc(req.paymentStatus)+"</span></dd></div>" +
+        "<div><dt>Request status</dt><dd id='req-status-text'>"+esc(req.requestStatus)+"</dd></div>" +
+        "<div><dt>Date and time</dt><dd>"+esc(fmtDateTime(req.createdAt))+"</dd></div>" +
+      "</ul>" +
+    "</section>" +
+
+    guidanceHtml +
+
+    '<section class="card">' +
+      '<div class="timer-box mb-0">' +
+        '<p class="timer-label" id="timer-msg">' +
+          (expired ? "Payment window expired." : "Please complete your payment within the remaining time.") +
+        "</p>" +
+        '<div class="timer'+(expired?" expired":"")+'" id="timer">'+(expired?"00:00:00":"01:00:00")+"</div>" +
+        '<p class="timer-note" id="timer-note">Payment window closes at '+esc(fmtDateTime(req.expiresAt))+"</p>" +
+      "</div>" +
+      '<a class="btn btn-wa btn-block btn-lg mt-2" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer">Contact Us on WhatsApp</a>' +
+      '<p class="muted center mt-1 mb-0" style="font-size:.82rem">Opens WhatsApp with your Request ID pre-filled.</p>' +
+    "</section>" +
+
+    '<section class="card">' +
+      '<h2 class="mb-1">Payment details</h2>' +
+      '<p class="muted mb-2">Send exactly <strong>'+esc(req.amount)+" "+esc(req.currency)+"</strong> using one of the methods below.</p>" +
+      renderPaymentMethods(cfg) +
+      '<div class="notice notice-warn mb-0 mt-2">' +
+        "<strong>Reminder:</strong> Payment does not automatically confirm or guarantee an unban. Your payment must be manually verified by our team, and final decisions belong to WhatsApp." +
+      "</div>" +
+    "</section>" +
+
+    '<section class="card card-tight">' +
+      '<div class="btn-row">' +
+        '<a class="btn btn-secondary btn-sm" href="#/payment/'+encodeURIComponent(req.id)+'">Back to payment instructions</a>' +
+        '<a class="btn btn-ghost btn-sm" href="#/">Start a new request</a>' +
+      "</div>" +
+    "</section>";
+
+  $$(".copy-btn",app).forEach(bindCopy);
+
+  if(!expired) startCountdown(req);
+}
+
+function startCountdown(req){
+  var el = document.getElementById("timer");
+  var msg = document.getElementById("timer-msg");
+  var note = document.getElementById("timer-note");
+  if(!el) return;
+  var total = req.expiresAt - req.createdAt;
+
+  function pad(n){ return String(n).padStart(2,"0"); }
+
+  function tick(){
+    var rem = req.expiresAt - Date.now();
+    if(rem <= 0){
+      clearTimer();
+      el.textContent = "00:00:00";
+      el.classList.remove("warn");
+      el.classList.add("expired");
+      if(msg) msg.textContent = "Payment window expired.";
+      if(note) note.textContent = "The payment window for this request has closed. Contact us on WhatsApp to discuss your options.";
+
+      /* Only mark Expired if still awaiting payment. Never auto-mark paid. */
+      if(req.requestStatus === "Payment Pending"){
+        var updated = Store.updateRequest(req.id,{ requestStatus:"Expired" });
+        var badge = document.getElementById("req-badge");
+        var statusText = document.getElementById("req-status-text");
+        if(badge && updated){
+          badge.textContent = updated.requestStatus;
+          badge.className = "badge " + statusClass(updated.requestStatus);
+        }
+        if(statusText && updated) statusText.textContent = updated.requestStatus;
+      }
+      return;
+    }
+    var s = Math.floor(rem/1000);
+    var h = Math.floor(s/3600);
+    var m = Math.floor((s%3600)/60);
+    var sec = s%60;
+    el.textContent = pad(h)+":"+pad(m)+":"+pad(sec);
+    if(total > 0 && rem/total < 0.2) el.classList.add("warn");
+    else el.classList.remove("warn");
+  }
+  tick();
+  state.timer = setInterval(tick,1000);
+}
+
+/* =========================================================================
+   12. ADMIN — LOGIN
+   ========================================================================= */
+function viewAdminLogin(){
+  app.innerHTML =
+    '<div class="login-card">' +
+      "<h2 style='margin-bottom:8px'>Admin sign in</h2>" +
+      '<p class="muted mb-2">Authorised personnel only. This page is not linked from the public site.</p>' +
+
+      '<div class="notice notice-danger">' +
+        "<strong>Demo mode:</strong> This admin panel uses a local browser session. For production, connect Firebase Authentication so credentials are verified on the server." +
+      "</div>" +
+
+      '<form id="login-form" novalidate autocomplete="off">' +
+        '<div class="field" id="f-pass">' +
+          '<label for="a-pass">Admin password</label>' +
+          '<input id="a-pass" type="password" autocomplete="current-password" placeholder="Enter password">' +
+          '<p class="err" id="e-pass"></p>' +
+        "</div>" +
+        '<button type="submit" class="btn btn-primary btn-block" id="login-btn">Sign in</button>' +
+      "</form>" +
+
+      '<p class="muted center mt-2 mb-0" style="font-size:.83rem"><a href="#/">Return to the main site</a></p>' +
+    "</div>";
+
+  var form = $("#login-form");
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var pass = $("#a-pass").value;
+    var f = $("#f-pass"), e = $("#e-pass");
+    f.classList.remove("invalid"); e.textContent = "";
+
+    if(!pass){ f.classList.add("invalid"); e.textContent = "Enter the admin password."; return; }
+
+    var btn = $("#login-btn");
+    setLoading(btn,true,"Signing in...");
+
+    setTimeout(function(){
+      try{
+        AdminAuth.login(pass);
+        toast("Signed in successfully.","success");
+        render();
+      }catch(err){
+        setLoading(btn,false);
+        f.classList.add("invalid");
+        e.textContent = err.message || "Sign in failed.";
+      }
+    }, 380);
+  });
+}
+
+/* =========================================================================
+   13. ADMIN — DASHBOARD
+   ========================================================================= */
+function viewAdmin(token){
+  app.innerHTML =
+    '<div class="section-head">' +
+      "<h1 class='mb-0'>Admin Panel</h1>" +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn btn-secondary btn-sm" id="reset-btn">Reset all data</button>' +
+        '<button type="button" class="btn btn-danger btn-sm" id="logout-btn">Sign out</button>' +
+      "</div>" +
+    "</div>" +
+
+    '<div class="notice notice-info">' +
+      "<strong>Demo storage:</strong> Requests and settings are stored in this browser's localStorage. Connect Firebase Firestore for persistent, multi-device storage with secure admin authentication." +
+    "</div>" +
+
+    '<div class="tabs">' +
+      '<button class="tab'+(state.adminTab==="requests"?" active":"")+'" data-tab="requests">Requests</button>' +
+      '<button class="tab'+(state.adminTab==="settings"?" active":"")+'" data-tab="settings">Settings</button>' +
+    "</div>" +
+
+    '<div id="tab-requests"'+(state.adminTab==="requests"?"":' class="hidden"')+"></div>" +
+    '<div id="tab-settings"'+(state.adminTab==="settings"?"":' class="hidden"')+"></div>";
+
+  $("#logout-btn").addEventListener("click",function(){
+    AdminAuth.logout();
+    toast("Signed out.");
+    location.hash = "#/";
+  });
+
+  $("#reset-btn").addEventListener("click",function(){
+    if(confirm("Delete ALL stored requests and reset settings to defaults? This cannot be undone.")){
+      localStorage.removeItem(K_REQ);
+      localStorage.removeItem(K_CFG);
+      loadConfig();
+      applyConfig();
+      toast("All data cleared.","success");
+      render();
+    }
+  });
+
+  $$(".tab").forEach(function(t){
+    t.addEventListener("click",function(){
+      $$(".tab").forEach(function(x){ x.classList.remove("active"); });
+      t.classList.add("active");
+      state.adminTab = t.getAttribute("data-tab");
+      $("#tab-requests").classList.toggle("hidden", state.adminTab!=="requests");
+      $("#tab-settings").classList.toggle("hidden", state.adminTab!=="settings");
+    });
+  });
+
+  renderAdminRequests();
+  renderAdminSettings();
+}
+
+function renderAdminRequests(){
+  var box = $("#tab-requests");
+  if(!box) return;
+  var list = Store.listRequests();
+  var search = "";
+
+  function paint(){
+    var filtered = list.filter(function(r){
+      if(!search) return true;
+      var s = search.toLowerCase();
+      return (r.id||"").toLowerCase().indexOf(s) !== -1 ||
+             (r.phone||"").toLowerCase().indexOf(s) !== -1 ||
+             (r.country||"").toLowerCase().indexOf(s) !== -1 ||
+             (r.requestStatus||"").toLowerCase().indexOf(s) !== -1;
+    });
+
+    var pending   = list.filter(function(r){ return r.requestStatus==="Payment Pending"; }).length;
+    var received  = list.filter(function(r){ return r.paymentStatus==="Received"; }).length;
+    var completed = list.filter(function(r){ return r.requestStatus==="Completed"; }).length;
+
+    var rows = filtered.map(function(r){
+      var exp = Date.now() >= r.expiresAt && r.requestStatus === "Payment Pending";
+      return "<tr>" +
+        "<td><code>"+esc(r.id)+"</code></td>" +
+        "<td>"+esc(r.country)+"</td>" +
+        "<td><code>"+esc(r.phone)+"</code></td>" +
+        "<td><strong>"+esc(r.amount)+" "+esc(r.currency)+"</strong></td>" +
+        "<td>"+esc(fmtDateTime(r.createdAt))+"</td>" +
+        "<td>"+esc(fmtDateTime(r.expiresAt))+(exp?' <span class="badge expired">Expired</span>':"")+"</td>" +
+        "<td>" +
+          '<select data-pay="'+esc(r.id)+'">' +
+            PAY_STATUSES.map(function(s){
+              return '<option value="'+esc(s)+'"'+(r.paymentStatus===s?" selected":"")+">"+esc(s)+"</option>";
+            }).join("") +
+          "</select>" +
+        "</td>" +
+        "<td>" +
+          '<select data-status="'+esc(r.id)+'">' +
+            REQ_STATUSES.map(function(s){
+              return '<option value="'+esc(s)+'"'+(r.requestStatus===s?" selected":"")+">"+esc(s)+"</option>";
+            }).join("") +
+          "</select>" +
+        "</td>" +
+        '<td><a class="btn btn-secondary btn-sm" href="#/request/'+encodeURIComponent(r.id)+'">View</a></td>' +
+      "</tr>";
+    }).join("");
+
+    box.innerHTML =
+      '<div class="stats">' +
+        '<div class="stat"><div class="k">Total requests</div><div class="v">'+list.length+"</div></div>" +
+        '<div class="stat"><div class="k">Payment pending</div><div class="v">'+pending+"</div></div>" +
+        '<div class="stat"><div class="k">Payment received</div><div class="v">'+received+"</div></div>" +
+        '<div class="stat"><div class="k">Completed</div><div class="v">'+completed+"</div></div>" +
+      "</div>" +
+
+      '<div class="field" style="margin-bottom:16px">' +
+        '<input type="text" id="search-input" placeholder="Search by Request ID, phone number, country or status..." value="'+esc(search)+'">' +
+      "</div>" +
+
+      (filtered.length
+        ? '<div class="table-wrap"><table>' +
+            "<thead><tr>" +
+              "<th>Request ID</th><th>Country</th><th>Phone</th><th>Amount</th>" +
+              "<th>Created</th><th>Expires</th><th>Payment</th><th>Status</th><th></th>" +
+            "</tr></thead><tbody>" + rows + "</tbody></table></div>"
+        : '<div class="card empty">'+(list.length ? "No requests match your search." : "No requests yet. Requests created on the main page will appear here.")+"</div>"
+      );
+
+    var si = $("#search-input");
+    if(si){
+      si.addEventListener("input",function(){ search = si.value; paint(); si.focus(); });
+      si.setSelectionRange(si.value.length, si.value.length);
+    }
+
+    $$("[data-status]",box).forEach(function(sel){
+      sel.addEventListener("change",function(){
+        var id = sel.getAttribute("data-status");
+        var updated = Store.updateRequest(id,{ requestStatus: sel.value });
+        /* Keep list in sync */
+        for(var i=0;i<list.length;i++) if(list[i].id===id) list[i] = updated;
+        toast("Status updated to “"+sel.value+"”.","success");
+      });
+    });
+    $$("[data-pay]",box).forEach(function(sel){
+      sel.addEventListener("change",function(){
+        var id = sel.getAttribute("data-pay");
+        var updated = Store.updateRequest(id,{ paymentStatus: sel.value });
+        for(var i=0;i<list.length;i++) if(list[i].id===id) list[i] = updated;
+        toast("Payment status updated to “"+sel.value+"”.","success");
+      });
+    });
+  }
+
+  paint();
+}
+
+function renderAdminSettings(){
+  var box = $("#tab-settings");
+  if(!box) return;
+  var c = state.config;
+
+  var methods = c.paymentMethods.map(function(m,i){
+    return (
+      '<div class="method-editor" data-idx="'+i+'">' +
+        '<div class="method-editor-head">' +
+          "<strong>Payment method "+(i+1)+"</strong>" +
+          '<button type="button" class="btn btn-danger btn-sm" data-remove="'+i+'">Remove</button>' +
+        "</div>" +
+        '<div class="field"><label>Label</label><input type="text" data-f="label" value="'+esc(m.label||"")+'"></div>' +
+        '<div class="field"><label>Account name</label><input type="text" data-f="accountName" value="'+esc(m.accountName||"")+'"></div>' +
+        '<div class="field"><label>Account / payment number</label><input type="text" data-f="accountNumber" value="'+esc(m.accountNumber||"")+'"></div>' +
+        '<div class="field"><label>Additional details</label><input type="text" data-f="extra" value="'+esc(m.extra||"")+'"></div>' +
+        '<div class="field"><label>Payment instructions</label><textarea data-f="instructions">'+esc(m.instructions||"")+"</textarea></div>" +
+        '<div class="field mb-0"><label>QR code image URL</label><input type="url" data-f="qr" value="'+esc(m.qr||"")+'" placeholder="https://example.com/qr.png"></div>' +
+      "</div>"
+    );
+  }).join("");
+
+  box.innerHTML =
+    '<section class="card">' +
+      "<h2>Website settings</h2>" +
+      '<div class="field"><label>Website title</label><input type="text" id="s-title" value="'+esc(c.siteTitle)+'"></div>' +
+      '<div class="field"><label>Website description</label><textarea id="s-desc">'+esc(c.siteDescription)+"</textarea></div>" +
+      '<div class="field"><label>WhatsApp contact number (digits only, with country code)</label><input type="text" id="s-wa" value="'+esc(c.whatsappNumber)+'" placeholder="15550000000"></div>' +
+      '<div class="field"><label>Default payment amount</label><input type="number" id="s-amt" min="1" step="0.01" value="'+esc(c.defaultAmount)+'"></div>' +
+      '<div class="field"><label>Currency code</label><input type="text" id="s-cur" value="'+esc(c.currency)+'" placeholder="USD" maxlength="6"></div>' +
+      '<div class="field mb-0"><label>Countdown duration (minutes)</label><input type="number" id="s-mins" min="1" step="1" value="'+esc(c.countdownMinutes)+'"></div>' +
+    "</section>" +
+
+    '<section class="card">' +
+      "<h2>Result guidance text</h2>" +
+      '<p class="muted mb-2">Shown to the user when their request is marked as “Guidance Sent” or “Completed”.</p>' +
+      '<div class="field"><label>Guidance text</label><textarea id="s-guidance" style="min-height:120px">'+esc(c.guidanceText)+"</textarea></div>" +
+      '<div class="field mb-0"><label>Important note under the guidance</label><textarea id="s-gnote" style="min-height:90px">'+esc(c.guidanceNote)+"</textarea></div>" +
+    "</section>" +
+
+    '<section class="card">' +
+      "<h2>Admin security</h2>" +
+      '<div class="field mb-0">' +
+        '<label>Admin password (demo mode only)</label>' +
+        '<input type="text" id="s-adminpass" value="'+esc(c.adminPassword)+'">' +
+        '<p class="hint">For production, use Firebase Authentication instead of storing a password in the browser.</p>' +
+      "</div>" +
+    "</section>" +
+
+    '<section class="card">' +
+      '<div class="section-head">' +
+        '<h2 class="mb-0">Payment methods</h2>' +
+        '<button type="button" class="btn btn-secondary btn-sm" id="add-method">Add method</button>' +
+      "</div>" +
+      '<div id="methods">'+methods+"</div>" +
+    "</section>" +
+
+    '<section class="card card-tight">' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn btn-primary" id="save-settings">Save settings</button>' +
+        '<button type="button" class="btn btn-secondary" id="reset-settings">Reset to defaults</button>' +
+      "</div>" +
+    "</section>";
+
+  $("#add-method").addEventListener("click",function(){
+    collectSettings(true);
+    state.config.paymentMethods.push({
+      id:"pm"+Date.now(),
+      label:"New payment method",
+      accountName:"", accountNumber:"", extra:"", instructions:"", qr:""
+    });
+    renderAdminSettings();
+  });
+
+  $$("[data-remove]",box).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var idx = Number(btn.getAttribute("data-remove"));
+      collectSettings(true);
+      state.config.paymentMethods.splice(idx,1);
+      if(!state.config.paymentMethods.length){
+        state.config.paymentMethods.push({
+          id:"pm"+Date.now(),
+          label:"Payment method",
+          accountName:"", accountNumber:"", extra:"", instructions:"", qr:""
+        });
+      }
+      renderAdminSettings();
+    });
+  });
+
+  $("#save-settings").addEventListener("click",function(){
+    var btn = $("#save-settings");
+    setLoading(btn,true,"Saving...");
+    setTimeout(function(){
+      collectSettings(false);
+      Store.saveConfig(state.config);
+      applyConfig();
+      setLoading(btn,false);
+      toast("Settings saved.","success");
+    },360);
+  });
+
+  $("#reset-settings").addEventListener("click",function(){
+    if(!confirm("Reset all settings to defaults? Requests will not be affected.")) return;
+    localStorage.removeItem(K_CFG);
+    loadConfig();
+    applyConfig();
+    renderAdminSettings();
+    toast("Settings reset to defaults.","success");
+  });
+
+  function collectSettings(skipRender){
+    state.config.siteTitle         = $("#s-title").value.trim() || DEFAULT_CONFIG.siteTitle;
+    state.config.siteDescription   = $("#s-desc").value.trim() || DEFAULT_CONFIG.siteDescription;
+    state.config.whatsappNumber    = $("#s-wa").value.replace(/\D/g,"") || DEFAULT_CONFIG.whatsappNumber;
+    state.config.defaultAmount     = $("#s-amt").value || DEFAULT_CONFIG.defaultAmount;
+    state.config.currency          = ($("#s-cur").value.trim() || DEFAULT_CONFIG.currency).toUpperCase();
+    state.config.countdownMinutes  = Math.max(1, Number($("#s-mins").value) || 60);
+    state.config.guidanceText      = $("#s-guidance").value.trim() || DEFAULT_CONFIG.guidanceText;
+    state.config.guidanceNote      = $("#s-gnote").value.trim() || DEFAULT_CONFIG.guidanceNote;
+    state.config.adminPassword     = $("#s-adminpass").value || DEFAULT_CONFIG.adminPassword;
+
+    $$(".method-editor",box).forEach(function(ed){
+      var idx = Number(ed.getAttribute("data-idx"));
+      var m = state.config.paymentMethods[idx];
+      if(!m) return;
+      m.label         = $("[data-f=label]",ed).value.trim();
+      m.accountName   = $("[data-f=accountName]",ed).value.trim();
+      m.accountNumber = $("[data-f=accountNumber]",ed).value.trim();
+      m.extra         = $("[data-f=extra]",ed).value.trim();
+      m.instructions  = $("[data-f=instructions]",ed).value.trim();
+      m.qr            = $("[data-f=qr]",ed).value.trim();
+    });
+
+    if(!skipRender) renderAdminSettings();
+  }
+}
+
+/* =========================================================================
+   14. BOOT
+   ========================================================================= */
+normalizeCleanUrl();
+loadConfig();
+applyConfig();
+render();
+
+})();
+</script>
+</body>
+</html>
